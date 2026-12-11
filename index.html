@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b8a58a">
+<title>To My Sweetest Honey! ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#a66f62;
+  --rose-deep:#8c5448;
+  --sage:#78836a;
+  --sage-soft:#97a188;
+  --ink:#4c4035;
+  --ink-soft:#6d5e4e;
+  --paper:#f7efe1;
+  --paper-warm:#f3e6cf;
+  --line:#d8c6aa;
+  --kraft:#d7c19e;
+  --kraft-dark:#bea47d;
+  --cream:#fcf7ec;
+  --tape-sage:rgba(153,165,137,.62);
+  --tape-rose:rgba(186,129,116,.55);
+  --tape-kraft:rgba(205,182,140,.72);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"Patrick Hand",ui-rounded,"Trebuchet MS",system-ui,sans-serif;
+  background-color:#bda98b;
+  background-image:
+    radial-gradient(circle at 12% 10%,rgba(248,239,221,.68) 0,transparent 38%),
+    radial-gradient(circle at 88% 82%,rgba(143,151,123,.48) 0,transparent 40%),
+    radial-gradient(circle at 80% 14%,rgba(196,143,129,.22) 0,transparent 30%),
+    repeating-linear-gradient(2deg,rgba(76,64,53,.025) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(92deg,rgba(76,64,53,.018) 0 1px,transparent 1px 9px),
+    linear-gradient(135deg,#d6c5a7 0%,#b8ab8e 52%,#cebba0 100%);
+  padding:22px 12px 46px;
+}
+
+/* Main handmade scrapbook sheet */
+.wrap{
+  position:relative;
+  width:min(820px,100%);
+  margin:0 auto;
+  padding:34px 26px 46px;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(166,111,98,.08),transparent 28%),
+    radial-gradient(circle at 8% 88%,rgba(120,131,106,.11),transparent 30%),
+    repeating-linear-gradient(0deg,rgba(255,250,240,.35) 0 2px,transparent 2px 5px),
+    linear-gradient(160deg,#f5ebd9 0%,#efe0c6 55%,#ead9bc 100%);
+  border:1px solid #c5b08d;
+  border-radius:6px;
+  box-shadow:
+    0 2px 0 #e6d6bc,
+    0 12px 28px rgba(58,44,27,.22),
+    0 26px 56px rgba(45,33,19,.18),
+    inset 0 0 42px rgba(173,144,104,.16);
+}
+/* Inner hand-stitched scrapbook border */
+.wrap::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1.5px dashed rgba(154,132,102,.48);
+  border-radius:4px;
+  pointer-events:none;
+}
+/* Kraft backing sheet peeking from underneath */
+.wrap::after{
+  content:"";
+  position:absolute;
+  inset:4px -5px -6px 5px;
+  z-index:-1;
+  background:linear-gradient(145deg,#cfb792,#bca17a);
+  border:1px solid #a88f69;
+  border-radius:6px;
+  transform:rotate(-.8deg);
+  box-shadow:0 12px 26px rgba(49,37,22,.22);
+}
+
+/* Decorative corner tape & pressed botanicals */
+.corner-tape{
+  position:absolute;
+  width:96px;
+  height:24px;
+  z-index:3;
+  pointer-events:none;
+  opacity:.9;
+  box-shadow:0 1px 3px rgba(60,45,28,.16);
+}
+.corner-tape.tl{
+  top:-8px;
+  left:18px;
+  transform:rotate(-16deg);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px),
+    var(--tape-sage);
+  clip-path:polygon(3% 0,97% 2%,100% 24%,95% 48%,100% 76%,96% 100%,2% 98%,0 72%,4% 45%,0 18%);
+}
+.corner-tape.tr{
+  top:-7px;
+  right:20px;
+  transform:rotate(14deg);
+  background:
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.25) 0 5px,transparent 5px 10px),
+    var(--tape-rose);
+  clip-path:polygon(2% 2%,98% 0,96% 30%,100% 58%,96% 97%,3% 100%,0 70%,4% 40%,0 15%);
+}
+.doodle{
+  position:absolute;
+  pointer-events:none;
+  opacity:.52;
+  z-index:1;
+}
+.doodle-leaf-left{top:18px;left:18px;width:72px;height:72px;transform:rotate(-12deg)}
+.doodle-leaf-right{bottom:18px;right:18px;width:78px;height:78px;transform:rotate(16deg)}
+.doodle-stars{top:138px;right:24px;width:44px;height:44px;opacity:.45}
+
+/* Hero keepsake collage */
+.hero{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:28px 20px 26px;
+  margin:4px auto 26px;
+  max-width:590px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,252,245,.85),transparent 70%),
+    linear-gradient(170deg,#fcf7ec 0%,#f5ead5 100%);
+  border:1px solid #d4c1a1;
+  border-radius:4px;
+  box-shadow:
+    0 5px 14px rgba(72,56,37,.12),
+    inset 0 0 0 5px rgba(252,247,236,.75),
+    inset 0 0 0 6px rgba(196,174,142,.45);
+  transform:rotate(.35deg);
+}
+/* Top masking tape on hero card */
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:calc(50% - 56px);
+  width:112px;
+  height:24px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 8px,transparent 8px 16px),
+    var(--tape-kraft);
+  border-left:1px dashed rgba(120,98,70,.25);
+  border-right:1px dashed rgba(120,98,70,.25);
+  transform:rotate(-1.8deg);
+  box-shadow:0 2px 4px rgba(68,52,32,.14);
+}
+/* Kraft photo-corner accents on hero */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  z-index:-1;
+  background:#dfd0b4;
+  border:1px solid #c5b08f;
+  border-radius:4px;
+  transform:rotate(-1.3deg);
+  box-shadow:2px 6px 14px rgba(62,48,30,.14);
+}
+.eyebrow{
+  display:inline-block;
+  padding:5px 14px;
+  background:#efe3cd;
+  border:1px dashed #bfa784;
+  border-radius:2px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;
+  font-size:.75rem;
+  color:#7c6750;
+  box-shadow:1px 2px 0 rgba(164,140,108,.25);
+}
+.heart{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:14px auto 4px;
+  font-size:1.75rem;
+  color:var(--rose);
+}
+.heart::before,.heart::after{
+  content:"";
+  width:46px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(166,111,98,.65),transparent);
+}
+.hero h1{
+  font-family:"Caveat","Brush Script MT","Segoe Script",cursive;
+  font-weight:700;
+  font-size:clamp(2.55rem,8vw,4.1rem);
+  line-height:1.08;
+  color:#755243;
+  margin:4px 0 8px;
+  text-shadow:1px 1px 0 #fffaf0,0 2px 8px rgba(166,111,98,.12);
+}
+.hero h2{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(1.35rem,4.8vw,2rem);
+  margin:4px 0 10px;
+  color:#8c6857;
+}
+.hero p{
+  max-width:440px;
+  margin:8px auto 0;
+  line-height:1.65;
+  font-size:1.05rem;
+  color:var(--ink-soft);
+}
+
+/* Ruled scrapbook note cards */
+.note{
+  position:relative;
+  background:
+    linear-gradient(90deg,transparent 0 28px,rgba(208,144,132,.32) 28px 29.5px,transparent 29.5px),
+    repeating-linear-gradient(0deg,#fcf7ec 0 28px,#e6dac4 29px,#fcf7ec 30px);
+  border:1px solid #cbb695;
+  border-radius:3px;
+  padding:22px 24px 20px 38px;
+  box-shadow:
+    2px 6px 14px rgba(74,58,36,.15),
+    inset 0 0 18px rgba(196,170,132,.14);
+  text-align:center;
+  margin:16px auto 26px;
+  max-width:560px;
+  transform:rotate(-.55deg);
+}
+.note::before{
+  content:"";
+  position:absolute;
+  width:84px;
+  height:20px;
+  top:-10px;
+  left:calc(50% - 42px);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 5px,transparent 5px 10px),
+    var(--tape-sage);
+  transform:rotate(-2.2deg);
+  box-shadow:0 1px 3px rgba(60,46,28,.16);
+}
+.note strong{
+  display:block;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:1.18rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:#6c5342;
+}
+
+/* Birthday surprise special keepsake card */
+.birthday-note{
+  background:
+    radial-gradient(circle at 86% 24%,rgba(166,111,98,.08),transparent 36%),
+    repeating-linear-gradient(0deg,#fdf8ee 0 28px,#e7dbc5 29px,#fdf8ee 30px);
+  padding:26px 24px 24px;
+  transform:rotate(.55deg);
+  border:1px solid #c6af8b;
+  box-shadow:
+    0 8px 20px rgba(72,56,35,.17),
+    inset 0 0 0 4px rgba(252,246,235,.7),
+    inset 0 0 0 5px rgba(166,111,98,.22);
+}
+.birthday-note::before{
+  background:
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.26) 0 5px,transparent 5px 10px),
+    var(--tape-rose);
+  transform:rotate(1.8deg);
+}
+.birthday-note::after{
+  content:"";
+  position:absolute;
+  inset:5px -5px -5px 4px;
+  z-index:-1;
+  background:#d8c29e;
+  border:1px solid #b89e77;
+  border-radius:3px;
+  transform:rotate(-1.6deg);
+}
+.paperclip{
+  position:absolute;
+  top:-13px;
+  right:22px;
+  width:26px;
+  height:52px;
+  pointer-events:none;
+  filter:drop-shadow(1px 2px 2px rgba(60,44,24,.22));
+}
+.birthday-note strong{
+  font-size:1.28rem;
+  color:#744f41;
+  margin-bottom:14px;
+}
+.birthday-open{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid #7d5949;
+  border-radius:999px;
+  background:linear-gradient(180deg,#9c7563 0%,#835f4e 100%);
+  color:#fff9ee;
+  padding:12px 24px;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  cursor:pointer;
+  box-shadow:
+    0 4px 0 #c9b28f,
+    0 7px 14px rgba(73,53,35,.22),
+    inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.birthday-open:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.04);
+  box-shadow:
+    0 6px 0 #c9b28f,
+    0 10px 18px rgba(73,53,35,.26),
+    inset 0 1px 0 rgba(255,255,255,.32);
+}
+.birthday-open:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 #c9b28f,0 4px 8px rgba(73,53,35,.2);
+}
+.birthday-open:focus-visible,.env:focus-visible,.close:focus-visible{
+  outline:2px solid var(--rose-deep);
+  outline-offset:3px;
+}
+
+/* Secondary warm prompt slip */
+.note:not(.birthday-note){
+  max-width:500px;
+  padding:16px 22px 16px 38px;
+  margin-bottom:30px;
+}
+.note:not(.birthday-note) strong{
+  font-style:italic;
+  font-size:1.12rem;
+}
+
+/* Open-When Envelopes Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px 16px;
+  padding:6px 4px;
+}
+.env{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid #c3ae8b;
+  border-radius:4px;
+  padding:28px 14px 18px;
+  min-height:172px;
+  color:var(--ink);
+  cursor:pointer;
+  font:inherit;
+  background:
+    /* Subtle envelope flap V-lines */
+    linear-gradient(154deg,transparent 48.8%,rgba(164,140,108,.36) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(164,140,108,.36) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#fdf7eb 0%,#f0e3cc 100%);
+  box-shadow:
+    0 2px 0 rgba(255,252,246,.65) inset,
+    2px 6px 14px rgba(68,52,32,.16);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
+}
+/* Washi tape strip holding each envelope */
+.env::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-9px;
+  left:calc(50% - 31px);
+  width:62px;
+  height:18px;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 4px,transparent 4px 8px),
+    var(--tape-kraft);
+  transform:rotate(-3.5deg);
+  box-shadow:0 1px 3px rgba(60,46,28,.16);
+  clip-path:polygon(3% 0,97% 3%,100% 34%,96% 68%,100% 100%,2% 97%,0 66%,4% 32%);
+}
+/* Inner stitched border & subtle wax seal circle */
+.env::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:7px;
+  border:1px dashed rgba(173,149,115,.55);
+  border-radius:2px;
+  pointer-events:none;
+}
+/* Organic scrapbook placement & varied stationery tones */
+.env:nth-child(1){transform:rotate(-1.4deg)}
+.env:nth-child(2){
+  transform:rotate(1.3deg);
+  background:
+    linear-gradient(154deg,transparent 48.8%,rgba(143,152,130,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(143,152,130,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#f4f5ec 0%,#e3e7d7 100%);
+}
+.env:nth-child(2)::before{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.24) 0 4px,transparent 4px 8px),var(--tape-rose);transform:rotate(3deg)}
+.env:nth-child(3){
+  transform:rotate(-.9deg);
+  background:
+    linear-gradient(154deg,transparent 48.8%,rgba(176,129,116,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(176,129,116,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#fbf2ee 0%,#eedfd8 100%);
+}
+.env:nth-child(3)::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 4px,transparent 4px 8px),var(--tape-sage);transform:rotate(-2deg)}
+.env:nth-child(4){
+  transform:rotate(1.6deg);
+  background:
+    linear-gradient(154deg,transparent 48.8%,rgba(155,134,102,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(155,134,102,.38) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#f6ebd8 0%,#e7d6ba 100%);
+}
+.env:nth-child(5){
+  transform:rotate(-1.5deg);
+  background:
+    linear-gradient(154deg,transparent 48.8%,rgba(176,129,116,.35) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(176,129,116,.35) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#faf3eb 0%,#ecdcc9 100%);
+}
+.env:nth-child(5)::before{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.24) 0 4px,transparent 4px 8px),var(--tape-rose);transform:rotate(4deg)}
+.env:nth-child(6){
+  transform:rotate(1.1deg);
+  background:
+    linear-gradient(154deg,transparent 48.8%,rgba(143,152,130,.36) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top left / 50% 54px no-repeat,
+    linear-gradient(-154deg,transparent 48.8%,rgba(143,152,130,.36) 49.5%,rgba(255,252,245,.55) 50.2%,transparent 51%) top right / 50% 54px no-repeat,
+    linear-gradient(165deg,#f5f4eb 0%,#e5e4d4 100%);
+}
+.env:nth-child(6)::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 4px,transparent 4px 8px),var(--tape-sage);transform:rotate(-2.5deg)}
+
+.env:hover{
+  transform:translateY(-6px) rotate(0deg) scale(1.02);
+  box-shadow:0 14px 26px rgba(62,47,29,.22);
+  z-index:4;
+}
+.env:active{
+  transform:translateY(-1px) scale(.985);
+}
+/* Postage-stamp seal badge around emoji */
+.env .emoji{
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  margin-bottom:10px;
+  font-size:1.75rem;
+  background:rgba(255,252,245,.78);
+  border:1.5px dotted rgba(166,111,98,.6);
+  border-radius:50%;
+  box-shadow:0 2px 6px rgba(72,54,34,.1),inset 0 0 0 3px rgba(247,239,225,.85);
+  filter:saturate(.82);
+  transition:transform .24s ease;
+}
+.env:hover .emoji{
+  transform:scale(1.1) rotate(-4deg);
+}
+.env b{
+  display:block;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:600;
+  font-size:1.12rem;
+  line-height:1.25;
+  color:#6f503f;
+}
+.env small{
+  display:block;
+  margin-top:7px;
+  color:#7b6b57;
+  font-size:.92rem;
+  line-height:1.35;
+}
+
+/* Footer keepsake signature */
+.footer{
+  position:relative;
+  text-align:center;
+  margin:34px auto 0;
+  padding:14px 20px 4px;
+  max-width:460px;
+  border-top:1px dashed rgba(158,136,104,.55);
+  color:#6d5d4a;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:1.05rem;
+}
+
+/* Modals & Unfolded Letter Sheets */
+.modal{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center,rgba(48,37,26,.68),rgba(28,21,14,.84));
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:10;
+}
+.modal.show{display:flex}
+.modal.show .letter{animation:unfoldLetter .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes unfoldLetter{
+  from{opacity:0;transform:translateY(16px) scale(.95) rotate(-1.4deg)}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(-.3deg)}
+}
+
+.letter{
+  position:relative;
+  width:min(540px,100%);
+  max-height:86vh;
+  overflow:auto;
+  background:
+    /* Subtle 3-hole notebook margin punch marks */
+    radial-gradient(circle at 20px 72px,rgba(78,61,44,.16) 6px,rgba(196,174,142,.45) 7px,transparent 7.5px),
+    radial-gradient(circle at 20px 50%,rgba(78,61,44,.16) 6px,rgba(196,174,142,.45) 7px,transparent 7.5px),
+    radial-gradient(circle at 20px calc(100% - 72px),rgba(78,61,44,.16) 6px,rgba(196,174,142,.45) 7px,transparent 7.5px),
+    /* Ruled paper lines */
+    repeating-linear-gradient(0deg,#fcf7ec 0 31px,#e7dbc6 32px,#fcf7ec 33px);
+  border:1px solid #c6b08e;
+  border-radius:4px;
+  padding:34px 28px 30px 58px;
+  box-shadow:
+    0 24px 64px rgba(22,16,10,.45),
+    0 0 0 6px rgba(215,193,158,.24),
+    inset 0 0 36px rgba(182,152,110,.14);
+  color:#4b3f33;
+  transform:rotate(-.3deg);
+}
+/* Classic red notebook margin line */
+.letter::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:44px;
+  border-left:1.5px solid rgba(201,126,114,.55);
+}
+.letter .close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:2;
+  border:1px solid #b59f7e;
+  background:linear-gradient(180deg,#f5ead7,#e2d0b2);
+  color:#5c4939;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:1.25rem;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(58,44,27,.18);
+  transition:transform .16s ease,background .16s ease;
+}
+.letter .close:hover{
+  transform:scale(1.08) rotate(8deg);
+  background:#ebd9bd;
+}
+.letter .stamp{
+  width:60px;
+  height:60px;
+  margin:0 auto 6px;
+  display:grid;
+  place-items:center;
+  font-size:2rem;
+  background:#fffaf0;
+  border:2px dotted #b99f7a;
+  border-radius:6px;
+  box-shadow:0 3px 8px rgba(72,54,34,.12);
+  transform:rotate(3deg);
+}
+.letter h3{
+  text-align:center;
+  font-family:"Caveat","Cormorant Garamond",Georgia,serif;
+  font-weight:700;
+  font-size:2rem;
+  line-height:1.15;
+  color:#7e5746;
+  margin:10px 12px 18px;
+}
+.letter p{
+  line-height:32px;
+  font-size:1.12rem;
+  margin:0 0 16px;
+  white-space:pre-line;
+  position:relative;
+}
+.sign{
+  font-family:"Caveat",Georgia,serif;
+  font-size:1.55rem;
+  color:#8f6151;
+  font-style:normal;
+  margin-top:20px;
+}
+.hint{
+  text-align:center;
+  color:#86725a;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:.95rem;
+  margin-top:18px;
+  padding-top:10px;
+  border-top:1px dashed rgba(173,149,115,.45);
+}
+
+/* Custom warm scrollbar inside modal letters */
+.letter::-webkit-scrollbar{width:8px}
+.letter::-webkit-scrollbar-track{background:rgba(224,207,178,.4)}
+.letter::-webkit-scrollbar-thumb{background:#bfa682;border-radius:999px}
+
+@media(min-width:620px){
+  .wrap{padding:42px 38px 54px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}
+  .env{min-height:184px;padding:30px 16px 20px}
+}
+@media(max-width:460px){
+  body{padding:12px 8px 34px}
+  .wrap{padding:26px 14px 36px}
+  .wrap::before{inset:7px}
+  .corner-tape{width:74px;height:20px}
+  .doodle-leaf-left,.doodle-leaf-right{width:52px;height:52px}
+  .hero{padding:22px 14px 20px}
+  .note{padding:20px 16px 18px 28px}
+  .birthday-note{padding:22px 16px 20px}
+  .grid{gap:16px 11px}
+  .env{padding:24px 10px 15px;min-height:158px}
+  .env b{font-size:1.02rem}
+  .letter{padding:28px 18px 24px 42px}
+  .letter::before{left:32px}
+  .letter{
+    background:
+      radial-gradient(circle at 14px 66px,rgba(78,61,44,.15) 5px,rgba(196,174,142,.42) 6px,transparent 6.5px),
+      radial-gradient(circle at 14px 50%,rgba(78,61,44,.15) 5px,rgba(196,174,142,.42) 6px,transparent 6.5px),
+      radial-gradient(circle at 14px calc(100% - 66px),rgba(78,61,44,.15) 5px,rgba(196,174,142,.42) 6px,transparent 6.5px),
+      repeating-linear-gradient(0deg,#fcf7ec 0 31px,#e7dbc6 32px,#fcf7ec 33px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="corner-tape tl" aria-hidden="true"></span>
+  <span class="corner-tape tr" aria-hidden="true"></span>
+  <svg class="doodle doodle-leaf-left" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+    <path d="M12 68C24 50 38 34 64 14" stroke="#78836a" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M26 52C16 47 13 38 19 32C26 36 28 44 26 52Z" fill="#97a188" fill-opacity=".45" stroke="#78836a" stroke-width="1.3"/>
+    <path d="M39 38C48 41 55 37 57 28C49 28 42 32 39 38Z" fill="#97a188" fill-opacity=".45" stroke="#78836a" stroke-width="1.3"/>
+    <path d="M47 28C39 22 39 14 46 10C52 16 52 23 47 28Z" fill="#97a188" fill-opacity=".45" stroke="#78836a" stroke-width="1.3"/>
+  </svg>
+  <svg class="doodle doodle-leaf-right" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+    <path d="M68 12C54 30 40 46 16 66" stroke="#a66f62" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M52 29C61 32 65 40 60 46C53 43 50 36 52 29Z" fill="#c79589" fill-opacity=".35" stroke="#a66f62" stroke-width="1.2"/>
+    <path d="M39 43C31 39 24 42 22 50C30 51 36 48 39 43Z" fill="#c79589" fill-opacity=".35" stroke="#a66f62" stroke-width="1.2"/>
+    <circle cx="24" cy="22" r="2.2" fill="#a66f62" fill-opacity=".5"/>
+    <circle cx="32" cy="18" r="1.4" fill="#78836a" fill-opacity=".6"/>
+  </svg>
+  <svg class="doodle doodle-stars" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <path d="M24 6L26.2 15.8L36 18L26.2 20.2L24 30L21.8 20.2L12 18L21.8 15.8Z" stroke="#a66f62" stroke-width="1.3" fill="#e9cfc7" fill-opacity=".4"/>
+    <path d="M38 30L39.2 34.8L44 36L39.2 37.2L38 42L36.8 37.2L32 36L36.8 34.8Z" stroke="#78836a" stroke-width="1.2"/>
+  </svg>
+
+  <header class="hero"><div class="eyebrow">a little something made just for you</div><div class="heart">♡</div><h1>To my sweetest honey!🤭</h1><h2>happiest birthday, honey!</h2><p>A little letter, written just for your special day🤭</p></header>
+
+  <section class="note birthday-note">
+    <svg class="paperclip" viewBox="0 0 32 64" fill="none" aria-hidden="true">
+      <path d="M10 18V46C10 52 22 52 22 46V13C22 6 8 6 8 13V42C8 46 16 46 16 42V19" stroke="#8a7459" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <strong>A little birthday surprise for you 🎂</strong>
+    <button class="birthday-open" id="birthdayOpen">Read your birthday letter 💌</button>
+  </section>
+
+  <section class="note"><strong>Whenever you need a little warmth, let these words find you.</strong></section>
+
+  <section class="grid" aria-label="Open when letters">
+<button class="env" data-letter="miss"><span class="emoji">💌</span><b>Open when you miss me</b><small>A little reminder from your favourite human</small></button>
+<button class="env" data-letter="sad"><span class="emoji">🌷</span><b>Open when you're sad</b><small>A pocket-sized comfort note</small></button>
+<button class="env" data-letter="hug"><span class="emoji">🫂</span><b>Open when you need a hug</b><small>Warning: extremely big virtual hug</small></button>
+<button class="env" data-letter="sleep"><span class="emoji">🌙</span><b>Open when you can't sleep</b><small>For those late-night moments</small></button>
+<button class="env" data-letter="angry"><span class="emoji">🙄</span><b>Open when you're angry</b><small>Please read before yelling at me hehe</small></button>
+<button class="env" data-letter="laugh"><span class="emoji">😂</span><b>Open when you need a laugh</b><small>A tiny dose of nonsense</small></button>
+
+  </section>
+  <div class="footer">Made with lots of love, a little silliness, and so many hugs. ♡</div>
+</main>
+
+<div class="modal" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="birthdayTitle"><article class="letter"><button class="close" id="birthdayClose" aria-label="Close birthday letter">×</button><div class="stamp">🎂</div><h3 id="birthdayTitle">To my sweetest honey! 🤭❤️</h3><div>
+<p>Happiest birthday, honey! 🥳</p>
+<p>You know what, honey? I don't think you realise how much happiness you bring me. You're always so caring, and somehow you always know how to make me happy. I genuinely love even our most ordinary conversations. It's funny how the simplest little chats with you can make my day so much better. 🤭</p>
+<p>Of course, Sometimes you really know how to piss me off🤭, especially when you refuse to give me hugs and cuddles. Like seriously, honey, is that too much to ask? 😭 I deserve unlimited cuddles, okay? Don't argue with me! 😂</p>
+<p>And honey, more than anything, I wish you get everything your heart wishes for. I hope this coming year brings you countless reasons to smile. I want you to be happy every single day. I hope happiness keeps finding you, even on the most ordinary days, and catches up with you wherever you go. You deserve so many beautiful things, sweetheart. ❤️</p>
+<p>I hope we keep annoying each other and sharing our little everyday conversations for a long, long time. 🤭</p>
+<p>Have the happiest birthday, honey! ❤️</p></div><p class="sign">Your favourite human ♡</p></article></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><article class="letter"><button class="close" id="close" aria-label="Close letter">×</button><div class="stamp">💗</div><h3 id="letterTitle"></h3><div id="letterBody"></div><p class="sign">Your favourite human ♡</p><div class="hint">P.S. You can open this letter again whenever you want.</div></article></div>
+
+<script>
+const letters={
+miss:{title:'Open when you miss me',body:'Honeyyy, missing me already? Hehe, I miss you too, probably more than you think. 🥹 I wish I could be there right now instead of just texting you. I’d pull you into the biggest hug and snuggle with you for as long as you want. And if I were there, I’d definitely snuggle you and not let you escape. No escape for you, miss! 🤭 You can complain all you want, but those cuddles aren’t optional. 😂❤️'},
+sad:{title:"Open when you're sad",body:"Hey honey, I don't know what's bothering you right now, but I wish I could be there to give you a warm hug. You don't have to pretend to be okay with me, alright? If you feel like talking, I'll listen. If you don't feel like talking, that's okay too. You can just sit quietly with me. You don't have to deal with everything alone, sweetheart. ❤️\n\nIf I could, I'd pull you close, wrap my arms around you and give you the warmest, longest hug ever. You can hide your face against me and forget about everything for a little while. No need to explain anything, honey. Just let me cuddle you. 🤎\n\nAnd honey, it's okay to have bad days. You don't have to be happy all the time, and you don't have to pretend everything is fine when it isn't. Take your time, breathe, and be gentle with yourself. You deserve the same care and kindness you always give to others."},
+hug:{title:'Open when you need a hug',body:'IMPORTANT ANNOUNCEMENT: You are hereby receiving one ridiculously long, extra-squeezy virtual hug. 🫂\n\nThere. No escaping. Hehe. Imagine me giving you a gentle head pat too.\n\nI hope this makes your day feel even one tiny bit softer. Sending you another hug just in case the first one was not enough. ❤️'},
+sleep:{title:"Open when you can't sleep",body:"If you can't sleep, come talk to me, honey. I'll happily stay up and keep you company until those sleepy eyes finally give up. We can talk about absolutely nothing, share random thoughts, or just keep each other company. And if you fall asleep in the middle of our conversation, I'll consider that mission accomplished. 😂❤️\n\nAnd please, honey, don't let tomorrow's worries steal tonight's peace. Whatever is waiting for you tomorrow can wait until tomorrow. You don't have to figure everything out right now. Just take a deep breath, get comfortable and let yourself rest. One thing at a time, sweetheart. 🤎"},
+angry:{title:"Open when you're angry",body:"Oiii honey, who's making my favourite girl angry? 😭 First, take a deep breath, okay? I wish I could be there to distract you with my silly jokes. And if that doesn't work, I'll have to activate my poor-me acting. 🥺 I'll be the saddest little human until you smile again. But seriously, if something is bothering you, you can always rant to me. I'll listen to all your complaints without judging you. ❤️\n\nAnd honey, don't let one bad moment ruin your entire day. Whatever happened, it's just one moment, not your whole world. Take your time, let it out, and don't be too hard on yourself. Tomorrow is another chance for better things. ❤️"},
+laugh:{title:'Open when you need a laugh',body:"Honeyyyyy! 🤭\n\nWhat happened? Need a little entertainment? Well, congratulations, your favourite troublemaker is here! 😂\n\nFirst of all, don't think I've forgotten your little biting threats. You keep saying you'll bite me, but do you really think I'm scared? Hehe. Go on then, show me how scary you are! 😭 I'll probably tease you even more just to see your reaction.\n\nHonestly, your dramatic reactions are too funny sometimes. And don't blame me if you end up laughing when you were supposed to be angry. 🤣\n\nIf you're still not smiling, I'll keep annoying you with my nonsense until I succeed. Your peace was never guaranteed when you became my favourite human. 🤭❤️\n\nNow smile, honey! I can't have my favourite girl walking around without that pretty smile."},
+};
+const modal=document.getElementById('modal'),title=document.getElementById('letterTitle'),body=document.getElementById('letterBody');
+const birthdayModal=document.getElementById('birthdayModal');
+let lastTrigger=null;
+document.getElementById('birthdayOpen').addEventListener('click',e=>{lastTrigger=e.currentTarget;birthdayModal.classList.add('show');document.getElementById('birthdayClose').focus()});
+function closeBirthday(){birthdayModal.classList.remove('show');if(lastTrigger)lastTrigger.focus()}
+document.getElementById('birthdayClose').addEventListener('click',closeBirthday);
+birthdayModal.addEventListener('click',e=>{if(e.target===birthdayModal)closeBirthday()});
+document.querySelectorAll('[data-letter]').forEach(btn=>btn.addEventListener('click',()=>{lastTrigger=btn;const l=letters[btn.dataset.letter];title.textContent=l.title;body.innerHTML='';l.body.split('\n\n').forEach(t=>{const p=document.createElement('p');p.textContent=t;body.appendChild(p)});modal.classList.add('show');document.getElementById('close').focus()}));
+function closeModal(){modal.classList.remove('show');if(lastTrigger)lastTrigger.focus()}
+document.getElementById('close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('show'))closeModal();if(birthdayModal.classList.contains('show'))closeBirthday()}});
+</script>
+</body>
+</html>
